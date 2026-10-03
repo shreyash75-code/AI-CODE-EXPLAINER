@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <title>Codewise — understand any code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Codewise home"><span class="brand-mark">&lt;/&gt;</span><span>codewise</span></a>
+      <div class="top-note"><span class="live-dot"></span> Powered by Gemini</div>
+      <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a Gemini key <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="spark">✳</span> YOUR PERSONAL CODE TUTOR</div>
+        <h1>Make code <span class="gradient-text">make sense.</span></h1>
+        <p>Drop in a snippet. Get a clear explanation, at your pace.</p>
+      </section>
+
+      <section class="workspace" aria-label="Code explainer">
+        <div class="editor-panel panel">
+          <div class="panel-top">
+            <div class="panel-label"><span class="label-icon">⌘</span> YOUR CODE</div>
+            <div class="language-wrap"><span class="language-caption">LANGUAGE</span><select id="language" aria-label="Programming language"><option>Auto-detect</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Java</option><option>C</option><option>C++</option><option>C#</option><option>Go</option><option>Rust</option><option>PHP</option><option>Ruby</option><option>SQL</option><option>HTML / CSS</option><option>Other</option></select></div>
+          </div>
+          <div class="editor-body"><div class="line-numbers" id="lineNumbers">1</div><textarea id="codeInput" spellcheck="false" aria-label="Paste or type code here" placeholder="Paste your code here...\n\nTry the example below to get started."></textarea></div>
+          <div class="editor-footer"><span id="charCount">0 characters</span><button class="text-button" id="clearButton" type="button">Clear code <span>⌫</span></button></div>
+        </div>
+
+        <div class="settings-row">
+          <div class="mode-box"><div class="setting-label">EXPLAIN IT</div><div class="mode-options" role="group" aria-label="Explanation style">
+            <button class="mode-chip active" data-mode="overview" type="button"><span>◉</span> Overview</button>
+            <button class="mode-chip" data-mode="line-by-line" type="button"><span>☷</span> Line by line</button>
+            <button class="mode-chip" data-mode="beginner" type="button"><span>✳</span> Beginner</button>
+            <button class="mode-chip" data-mode="bugs" type="button"><span>⌕</span> Find issues</button>
+          </div></div>
+          <button class="explain-button" id="explainButton" type="button"><span class="button-icon">✦</span><span id="buttonLabel">Explain this code</span><span class="button-arrow">→</span></button>
+        </div>
+
+        <section class="result-panel panel" id="resultPanel" aria-live="polite">
+          <div class="result-heading"><div class="panel-label"><span class="result-spark">✦</span> EXPLANATION <span class="ai-badge">AI</span></div><button class="text-button copy-button hidden" id="copyButton" type="button">Copy <span>▢</span></button></div>
+          <div class="result-content" id="resultContent"><div class="empty-state"><div class="empty-icon">✳</div><div><strong>Your explanation will show up here</strong><span>Choose a style and hit “Explain this code” to get started.</span></div></div></div>
+        </section>
+
+        <div class="examples"><span class="examples-label">NEED A STARTING POINT?</span><button class="example-chip" data-example="python" type="button"><span class="example-dot python"></span> Python · Fibonacci</button><button class="example-chip" data-example="javascript" type="button"><span class="example-dot javascript"></span> JavaScript · Array methods</button><button class="example-chip" data-example="sql" type="button"><span class="example-dot sql"></span> SQL · JOIN query</button></div>
+      </section>
+      <footer class="footer"><span>Built for the curious mind <span class="heart">♥</span></span><span>Your code stays in this session. <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noreferrer">About API key safety ↗</a></span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
